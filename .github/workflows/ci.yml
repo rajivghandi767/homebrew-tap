@@ -37,6 +37,7 @@ jobs:
           mkdir -p "$(dirname "$TAP_DIR")"
           rm -rf "$TAP_DIR"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust rajivghandi767/tap
 
       - name: Lint formula style
         run: brew style rajivghandi767/tap/wireguard-autovpn-macos
