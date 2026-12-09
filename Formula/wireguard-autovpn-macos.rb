@@ -1,8 +1,8 @@
 class WireguardAutovpnMacos < Formula
   desc "Zero-polling, event-driven WireGuard split-tunnel automation for macOS"
   homepage "https://github.com/rajivghandi767/wireguard-autovpn-macos"
-  url "https://github.com/rajivghandi767/wireguard-autovpn-macos/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "2f25daf2606857f2328591b4520fd49de974b6723558c2f18689739b31c0e878"
+  url "https://github.com/rajivghandi767/wireguard-autovpn-macos/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "e582a34ef0b722fb91856ba7a81f9abf9b9ec7205610f468dd75da163dc3fa78"
   license "MIT"
   head "https://github.com/rajivghandi767/wireguard-autovpn-macos.git", branch: "main"
 
