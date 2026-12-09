@@ -31,9 +31,12 @@ brew install wireguard-autovpn-macos
 Because `wg-quick` requires `root` privileges to manage `utun` kernel interfaces and routing tables, register the root-isolated `LaunchDaemon` after installing:
 
 ```bash
-sudo wireguard-auto install-daemon
+sudo "$(brew --prefix)/bin/wireguard-auto" install-daemon
 wireguard-auto status
 ```
+
+> [!NOTE]
+> Using `"$(brew --prefix)/bin/wireguard-auto"` avoids `sudo: wireguard-auto: command not found` on Apple Silicon Macs, where `sudo`'s default `secure_path` omits `/opt/homebrew/bin`.
 
 ### 3. Upgrading Formulae
 When new versions or security patches are published, update via standard Homebrew commands and refresh the root daemon binary:
@@ -41,7 +44,15 @@ When new versions or security patches are published, update via standard Homebre
 ```bash
 brew update
 brew upgrade wireguard-autovpn-macos
-sudo wireguard-auto install-daemon
+sudo "$(brew --prefix)/bin/wireguard-auto" install-daemon
+```
+
+### 4. Uninstalling Formulae
+Unload and remove the root LaunchDaemon before removing the Homebrew package:
+
+```bash
+sudo "$(brew --prefix)/bin/wireguard-auto" uninstall-daemon
+brew uninstall wireguard-autovpn-macos
 ```
 
 ---

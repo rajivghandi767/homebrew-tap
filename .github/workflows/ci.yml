@@ -1,0 +1,50 @@
+name: Formula CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ruby-syntax:
+    name: Formula Ruby Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tap repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check Ruby syntax on all formulae
+        run: |
+          for formula in Formula/*.rb; do
+            ruby -c "$formula"
+          done
+
+  formula-audit-and-test:
+    name: Homebrew Style, Audit & Test
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout tap repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Link tap into Homebrew
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/rajivghandi767/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Lint formula style
+        run: brew style rajivghandi767/tap/wireguard-autovpn-macos
+
+      - name: Audit formula strictly
+        run: brew audit --strict --online rajivghandi767/tap/wireguard-autovpn-macos
+
+      - name: Install and run formula test block
+        run: |
+          brew install rajivghandi767/tap/wireguard-autovpn-macos
+          brew test rajivghandi767/tap/wireguard-autovpn-macos
